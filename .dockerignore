@@ -1,0 +1,6 @@
+.env
+
+EffectiveMobileBackend/__pycache__
+auth_API/__pycache__
+
+auth_API/migrations

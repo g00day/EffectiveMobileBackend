@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  auth_db: 
+    image: postgres:16-alpine
+    env_file: ".env"
+    restart: always
+    environment:
+      - POSTGRES_HOST=${DATABASE_HOST}
+      - POSTGRES_DB=${DATABASE_NAME}
+      - POSTGRES_USER=${DATABASE_USER}
+      - POSTGRES_PASSWORD=${DATABASE_PASSWORD}
+    volumes: 
+      - postgres_data:/var/lib/postgresql/data/
+    ports:
+      - "5432:5432"
+    expose:
+      - "5432"
+  auth_web:
+    build: .
+    env_file: ".env"
+    command: python /usr/src/IntobizAuthenticationApp/manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/usr/src/IntobizAuthenticationApp
+    ports: 
+      - 8000:8000
+    depends_on: 
+      - auth_db
+
+volumes:
+  postgres_data:
+
