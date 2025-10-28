@@ -34,7 +34,8 @@ class RegistrationSerializer(serializers.ModelSerializer):
     
 class AuthenticationSerializer(serializers.Serializer):
 
-    email = serializers.EmailField(max_length=256)
+    id = serializers.UUIDField(read_only=True)
+    email = serializers.EmailField(max_length=256, write_only=True)
     password = serializers.CharField(max_length=128, write_only=True)
     token = serializers.CharField(max_length=255, read_only=True)
 
@@ -51,7 +52,7 @@ class AuthenticationSerializer(serializers.Serializer):
         check_user_authentication(user)
 
         return {
-            'email': user.email,
+            'id': user.id,
             'token': user.get_token,
         } 
     
